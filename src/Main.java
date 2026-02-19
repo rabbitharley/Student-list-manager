@@ -1,13 +1,52 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Student> students = new ArrayList<>();
+        StudentService service = new StudentService();
+        String command;
+
+        System.out.println("Bienvenue dans Student List Manager !");
+        printHelp();
+
+        while (true) {
+            System.out.print("> ");
+            command = sc.nextLine().trim();
+
+            if (command.equalsIgnoreCase("list")) {
+                service.printList(students);
+            } else if (command.equalsIgnoreCase("add")) {
+                System.out.print("ID: ");
+                int id = Integer.parseInt(sc.nextLine());
+                System.out.print("Nom: ");
+                String name = sc.nextLine();
+                System.out.print("Âge: ");
+                int age = Integer.parseInt(sc.nextLine());
+                service.addStudent(students, new Student(id, name, age));
+            } else if (command.equalsIgnoreCase("remove")) {
+                System.out.print("ID à supprimer: ");
+                int id = Integer.parseInt(sc.nextLine());
+                service.removeStudent(students, id);
+            } else if (command.equalsIgnoreCase("help")) {
+                printHelp();
+            } else if (command.equalsIgnoreCase("quit")) {
+                System.out.println("Au revoir !");
+                break;
+            } else {
+                System.out.println("Commande inconnue !");
+            }
+        }
+    }
+
+    private static void printHelp() {
+        System.out.println("Commandes disponibles :");
+        System.out.println("list   - Afficher tous les étudiants");
+        System.out.println("add    - Ajouter un étudiant");
+        System.out.println("remove - Supprimer un étudiant par ID");
+        System.out.println("help   - Afficher l'aide");
+        System.out.println("quit   - Quitter le programme");
     }
 }
